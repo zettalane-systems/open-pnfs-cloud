@@ -1,0 +1,24 @@
+# The zettalane-terraform clone: a DEPENDENCY this repo fetches, not content.
+# deploy-pnfs.sh clones it on first run, so it must never be committed here --
+# that would vendor one repo inside another and freeze it silently.
+/terraform/
+
+# Deployer output: logs and the terraform outputs captured per run.
+/deploy-pnfs-results/
+*.log
+
+# Terraform state and the tfvars the deployer writes (they hold your project id,
+# key names, and bucket names).
+**/.terraform*
+*.tfstate
+*.tfstate.*
+**/terraform.tfvars
+crash.log
+
+# Working copies and scratch invocations kept beside the real script.
+*.work
+*.bak
+
+# Local
+.DS_Store
+*.swp

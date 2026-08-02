@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 838" width="1000" height="838" role="img" aria-label="Open pNFS architecture: stock kernel clients take layouts from the Lattice MDS over RonDB, then read and write data directly and in parallel to MayaNAS NFS data servers backed by ZFS and object storage">
+<defs>
+<marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c4cbd8"/></marker>
+<marker id="arwm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b54e6"/></marker>
+<marker id="arwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0c8f81"/></marker>
+<marker id="arwo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b06a0a"/></marker>
+<marker id="arwx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9aa5b5"/></marker>
+</defs>
+<rect width="1000" height="838" fill="#ffffff"/>
+<text x="28" y="34" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="21" fill="#1c2230" font-weight="700" text-anchor="start">Open pNFS</text>
+<text x="150" y="34" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="13.5" fill="#606b7d" font-weight="400" text-anchor="start">Lattice MDS + MayaNAS data servers</text>
+<text x="972" y="34" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="11" fill="#606b7d" font-weight="400" text-anchor="end">flex-files · RFC 8435</text>
+<rect x="168" y="54" width="160" height="32" rx="8" fill="#f6f7f9" stroke="#e7eaf0" stroke-width="1"/>
+<text x="248" y="75" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="11" fill="#606b7d" font-weight="400" text-anchor="middle">GPU / training</text>
+<rect x="340" y="54" width="160" height="32" rx="8" fill="#f6f7f9" stroke="#e7eaf0" stroke-width="1"/>
+<text x="420" y="75" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="11" fill="#606b7d" font-weight="400" text-anchor="middle">Kubernetes</text>
+<rect x="512" y="54" width="160" height="32" rx="8" fill="#f6f7f9" stroke="#e7eaf0" stroke-width="1"/>
+<text x="592" y="75" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="11" fill="#606b7d" font-weight="400" text-anchor="middle">HPC / batch</text>
+<rect x="684" y="54" width="160" height="32" rx="8" fill="#f6f7f9" stroke="#e7eaf0" stroke-width="1"/>
+<text x="764" y="75" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="11" fill="#606b7d" font-weight="400" text-anchor="middle">any NFSv4.2 host</text>
+<text x="500.0" y="106" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="11" fill="#606b7d" font-weight="400" text-anchor="middle">in-box kernel modules — nothing to install, no agent, no client package</text>
+<rect x="16" y="124" width="968" height="634" rx="14" fill="#fcfdfe" stroke="#8d9bad" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="34" y="148" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10" fill="#8d9bad" font-weight="700" text-anchor="start" letter-spacing="1.2">YOUR CLOUD ACCOUNT · AWS · AZURE · GCP</text>
+<text x="966" y="148" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="end">everything below deploys into your VPC — nothing runs on our side</text>
+<path d="M500.0 88 L500.0 214" stroke="#5b54e6" stroke-width="1.5" fill="none" marker-end="url(#arwm)"/>
+<text x="510.0" y="178" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#5b54e6" font-weight="600" text-anchor="start">metadata only</text>
+<text x="510.0" y="193" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="9.5" fill="#5b54e6" font-weight="400" text-anchor="start">LAYOUTGET · LAYOUTCOMMIT</text>
+<path d="M92 88 L92 496" stroke="#0c8f81" stroke-width="2.5" fill="none" marker-end="url(#arwd)"/>
+<path d="M908 88 L908 496" stroke="#0c8f81" stroke-width="2.5" fill="none" marker-end="url(#arwd)"/>
+<text x="78" y="300" transform="rotate(-90 78 300)" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#0c8f81" font-weight="600" text-anchor="middle">data: direct parallel READ / WRITE</text>
+<text x="922" y="300" transform="rotate(90 922 300)" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#0c8f81" font-weight="600" text-anchor="middle">data: direct parallel READ / WRITE</text>
+<rect x="236" y="214" width="528" height="84" rx="11" fill="#eeecfe" stroke="#cdc9fb" stroke-width="1"/>
+<text x="252" y="236" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9.5" fill="#5b54e6" font-weight="700" text-anchor="start" letter-spacing="1.2">OPEN PNFS LATTICE MDS</text>
+<text x="748" y="236" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9.5" fill="#606b7d" font-weight="400" text-anchor="end">active-active</text>
+<rect x="252" y="248" width="76" height="34" rx="7" fill="#fbfcfd" stroke="#cdc9fb" stroke-width="1"/>
+<text x="290" y="269" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="11.5" fill="#5b54e6" font-weight="400" text-anchor="middle">MDS-0</text>
+<rect x="336" y="248" width="76" height="34" rx="7" fill="#fbfcfd" stroke="#e3e7ee" stroke-width="1"/>
+<text x="374" y="269" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="11.5" fill="#9aa5b5" font-weight="400" text-anchor="middle">MDS-1</text>
+<rect x="420" y="248" width="76" height="34" rx="7" fill="#fbfcfd" stroke="#e3e7ee" stroke-width="1"/>
+<text x="458" y="269" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="11.5" fill="#9aa5b5" font-weight="400" text-anchor="middle">MDS-N</text>
+<text x="510" y="262" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#1c2230" font-weight="400" text-anchor="start">pnfs-mds — hands out flex-files layouts,</text>
+<text x="510" y="277" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">then steps out of the data path</text>
+<path d="M500.0 298 L500.0 330" stroke="#5b54e6" stroke-width="1.5" fill="none" marker-end="url(#arwm)"/>
+<text x="510.0" y="319" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="9.5" fill="#5b54e6" font-weight="400" text-anchor="start">NDB C++ API</text>
+<rect x="236" y="330" width="528" height="74" rx="11" fill="#fbfcfd" stroke="#cdc9fb" stroke-width="1"/>
+<text x="252" y="352" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9.5" fill="#5b54e6" font-weight="700" text-anchor="start" letter-spacing="1.2">RONDB CLUSTER</text>
+<text x="386" y="352" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">shared metadata store — in-memory, replicated</text>
+<rect x="252.0" y="364" width="65.71428571428571" height="26" rx="6" fill="#eeecfe" stroke="#cdc9fb" stroke-width="1"/>
+<text x="284.85714285714283" y="381" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="8.5" fill="#5b54e6" font-weight="400" text-anchor="middle">inodes</text>
+<rect x="323.7142857142857" y="364" width="65.71428571428571" height="26" rx="6" fill="#eeecfe" stroke="#cdc9fb" stroke-width="1"/>
+<text x="356.57142857142856" y="381" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="8.5" fill="#5b54e6" font-weight="400" text-anchor="middle">dirents</text>
+<rect x="395.42857142857144" y="364" width="65.71428571428571" height="26" rx="6" fill="#eeecfe" stroke="#cdc9fb" stroke-width="1"/>
+<text x="428.2857142857143" y="381" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="8.5" fill="#5b54e6" font-weight="400" text-anchor="middle">stripe</text>
+<rect x="467.1428571428571" y="364" width="65.71428571428571" height="26" rx="6" fill="#eeecfe" stroke="#cdc9fb" stroke-width="1"/>
+<text x="499.99999999999994" y="381" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="8.5" fill="#5b54e6" font-weight="400" text-anchor="middle">ds_registry</text>
+<rect x="538.8571428571429" y="364" width="65.71428571428571" height="26" rx="6" fill="#eeecfe" stroke="#cdc9fb" stroke-width="1"/>
+<text x="571.7142857142858" y="381" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="8.5" fill="#5b54e6" font-weight="400" text-anchor="middle">node_reg</text>
+<rect x="610.5714285714286" y="364" width="65.71428571428571" height="26" rx="6" fill="#eeecfe" stroke="#cdc9fb" stroke-width="1"/>
+<text x="643.4285714285714" y="381" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="8.5" fill="#5b54e6" font-weight="400" text-anchor="middle">config_kv</text>
+<rect x="682.2857142857142" y="364" width="65.71428571428571" height="26" rx="6" fill="#eeecfe" stroke="#cdc9fb" stroke-width="1"/>
+<text x="715.1428571428571" y="381" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="8.5" fill="#5b54e6" font-weight="400" text-anchor="middle">fileid_ctr</text>
+<path d="M500.0 404 L500.0 462" stroke="#5b54e6" stroke-width="1.2" fill="none" stroke-dasharray="4 3" marker-end="url(#arwm)"/>
+<text x="510.0" y="438" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9.5" fill="#606b7d" font-weight="400" text-anchor="start">MDS mounts each DS over NFS to create stripe files — control only</text>
+<rect x="56" y="462" width="888" height="132" rx="12" fill="#f0faf8" stroke="#a6ddd5" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="74" y="486" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9.5" fill="#0c8f81" font-weight="700" text-anchor="start" letter-spacing="1.2">MAYANAS DATA SERVERS · THE DATA STORE</text>
+<text x="926" y="486" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9.5" fill="#9aa5b5" font-weight="400" text-anchor="end">additional data servers — not supported in Community Edition</text>
+<rect x="74" y="498" width="210" height="84" rx="10" fill="#fbfcfd" stroke="#a6ddd5" stroke-width="1"/>
+<text x="84" y="514" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9" fill="#1c2230" font-weight="600" text-anchor="start">MayaNAS HA pair</text>
+<text x="274" y="514" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="7.5" fill="#606b7d" font-weight="400" text-anchor="end">flex TCP/RDMA</text>
+<rect x="84.0" y="522" width="90.0" height="50" rx="7" fill="#e6f5f2" stroke="#a6ddd5" stroke-width="1"/>
+<text x="129.0" y="538" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="8" fill="#606b7d" font-weight="400" text-anchor="middle">node 1</text>
+<text x="129.0" y="552" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="9.5" fill="#0c8f81" font-weight="600" text-anchor="middle">NFS DS-0</text>
+<text x="129.0" y="565" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="7" fill="#606b7d" font-weight="400" text-anchor="middle">own VIP · ZFS</text>
+<rect x="184.0" y="522" width="90.0" height="50" rx="7" fill="#e6f5f2" stroke="#a6ddd5" stroke-width="1"/>
+<text x="229.0" y="538" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="8" fill="#606b7d" font-weight="400" text-anchor="middle">node 2</text>
+<text x="229.0" y="552" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="9.5" fill="#0c8f81" font-weight="600" text-anchor="middle">NFS DS-1</text>
+<text x="229.0" y="565" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="7" fill="#606b7d" font-weight="400" text-anchor="middle">own VIP · ZFS</text>
+<rect x="292" y="498" width="210" height="84" rx="10" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="302" y="514" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9" fill="#9aa5b5" font-weight="600" text-anchor="start">MayaNAS HA pair</text>
+<rect x="302.0" y="522" width="90.0" height="50" rx="7" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<text x="347.0" y="538" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="8" fill="#9aa5b5" font-weight="400" text-anchor="middle">node 1</text>
+<text x="347.0" y="552" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="9.5" fill="#9aa5b5" font-weight="600" text-anchor="middle">NFS DS-2</text>
+<text x="347.0" y="565" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="7" fill="#9aa5b5" font-weight="400" text-anchor="middle">own VIP · ZFS</text>
+<rect x="402.0" y="522" width="90.0" height="50" rx="7" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<text x="447.0" y="538" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="8" fill="#9aa5b5" font-weight="400" text-anchor="middle">node 2</text>
+<text x="447.0" y="552" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="9.5" fill="#9aa5b5" font-weight="600" text-anchor="middle">NFS DS-3</text>
+<text x="447.0" y="565" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="7" fill="#9aa5b5" font-weight="400" text-anchor="middle">own VIP · ZFS</text>
+<rect x="510" y="498" width="210" height="84" rx="10" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="520" y="514" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9" fill="#9aa5b5" font-weight="600" text-anchor="start">MayaNAS HA pair</text>
+<rect x="520.0" y="522" width="90.0" height="50" rx="7" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<text x="565.0" y="538" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="8" fill="#9aa5b5" font-weight="400" text-anchor="middle">node 1</text>
+<text x="565.0" y="552" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="9.5" fill="#9aa5b5" font-weight="600" text-anchor="middle">NFS DS-4</text>
+<text x="565.0" y="565" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="7" fill="#9aa5b5" font-weight="400" text-anchor="middle">own VIP · ZFS</text>
+<rect x="620.0" y="522" width="90.0" height="50" rx="7" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<text x="665.0" y="538" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="8" fill="#9aa5b5" font-weight="400" text-anchor="middle">node 2</text>
+<text x="665.0" y="552" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="9.5" fill="#9aa5b5" font-weight="600" text-anchor="middle">NFS DS-5</text>
+<text x="665.0" y="565" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="7" fill="#9aa5b5" font-weight="400" text-anchor="middle">own VIP · ZFS</text>
+<rect x="728" y="498" width="210" height="84" rx="10" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="738" y="514" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9" fill="#9aa5b5" font-weight="600" text-anchor="start">MayaNAS HA pair</text>
+<rect x="738.0" y="522" width="90.0" height="50" rx="7" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<text x="783.0" y="538" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="8" fill="#9aa5b5" font-weight="400" text-anchor="middle">node 1</text>
+<text x="783.0" y="552" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="9.5" fill="#9aa5b5" font-weight="600" text-anchor="middle">NFS DS-6</text>
+<text x="783.0" y="565" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="7" fill="#9aa5b5" font-weight="400" text-anchor="middle">own VIP · ZFS</text>
+<rect x="838.0" y="522" width="90.0" height="50" rx="7" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<text x="883.0" y="538" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="8" fill="#9aa5b5" font-weight="400" text-anchor="middle">node 2</text>
+<text x="883.0" y="552" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="9.5" fill="#9aa5b5" font-weight="600" text-anchor="middle">NFS DS-7</text>
+<text x="883.0" y="565" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="7" fill="#9aa5b5" font-weight="400" text-anchor="middle">own VIP · ZFS</text>
+<rect x="56" y="626" width="888" height="112" rx="12" fill="#fbf1e3" stroke="#f0cfa3" stroke-width="1"/>
+<text x="74" y="650" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9.5" fill="#b06a0a" font-weight="700" text-anchor="start" letter-spacing="1.2">OBJECT STORAGE · THE CAPACITY TIER</text>
+<text x="926" y="650" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9.5" fill="#606b7d" font-weight="400" text-anchor="end">each node's zpool owns its own bucket vdevs — live pool members, not an archive tier</text>
+<path d="M129.0 594 L129.0 660" stroke="#b06a0a" stroke-width="1.5" fill="none" marker-end="url(#arwo)"/>
+<rect x="84.0" y="660" width="90.0" height="62" rx="8" fill="#fbfcfd" stroke="#f0cfa3" stroke-width="1"/>
+<text x="129.0" y="676" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="8.5" fill="#b06a0a" font-weight="400" text-anchor="middle">pool-node1</text>
+<rect x="92.0" y="684" width="9.833333333333334" height="16" rx="3" fill="#fbf1e3" stroke="#f0cfa3" stroke-width="1"/>
+<rect x="104.83333333333333" y="684" width="9.833333333333334" height="16" rx="3" fill="#fbf1e3" stroke="#f0cfa3" stroke-width="1"/>
+<rect x="117.66666666666667" y="684" width="9.833333333333334" height="16" rx="3" fill="#fbf1e3" stroke="#f0cfa3" stroke-width="1"/>
+<rect x="130.5" y="684" width="9.833333333333334" height="16" rx="3" fill="#fbf1e3" stroke="#f0cfa3" stroke-width="1"/>
+<rect x="143.33333333333334" y="684" width="9.833333333333334" height="16" rx="3" fill="#fbf1e3" stroke="#f0cfa3" stroke-width="1"/>
+<rect x="156.16666666666669" y="684" width="9.833333333333334" height="16" rx="3" fill="#fbf1e3" stroke="#f0cfa3" stroke-width="1"/>
+<text x="129.0" y="714" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="7.5" fill="#606b7d" font-weight="400" text-anchor="middle">1–16 bucket vdevs</text>
+<path d="M229.0 594 L229.0 660" stroke="#b06a0a" stroke-width="1.5" fill="none" marker-end="url(#arwo)"/>
+<rect x="184.0" y="660" width="90.0" height="62" rx="8" fill="#fbfcfd" stroke="#f0cfa3" stroke-width="1"/>
+<text x="229.0" y="676" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="8.5" fill="#b06a0a" font-weight="400" text-anchor="middle">pool-node2</text>
+<rect x="192.0" y="684" width="9.833333333333334" height="16" rx="3" fill="#fbf1e3" stroke="#f0cfa3" stroke-width="1"/>
+<rect x="204.83333333333334" y="684" width="9.833333333333334" height="16" rx="3" fill="#fbf1e3" stroke="#f0cfa3" stroke-width="1"/>
+<rect x="217.66666666666666" y="684" width="9.833333333333334" height="16" rx="3" fill="#fbf1e3" stroke="#f0cfa3" stroke-width="1"/>
+<rect x="230.5" y="684" width="9.833333333333334" height="16" rx="3" fill="#fbf1e3" stroke="#f0cfa3" stroke-width="1"/>
+<rect x="243.33333333333334" y="684" width="9.833333333333334" height="16" rx="3" fill="#fbf1e3" stroke="#f0cfa3" stroke-width="1"/>
+<rect x="256.1666666666667" y="684" width="9.833333333333334" height="16" rx="3" fill="#fbf1e3" stroke="#f0cfa3" stroke-width="1"/>
+<text x="229.0" y="714" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="7.5" fill="#606b7d" font-weight="400" text-anchor="middle">1–16 bucket vdevs</text>
+<rect x="302.0" y="660" width="90.0" height="62" rx="8" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="347.0" y="676" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="8.5" fill="#9aa5b5" font-weight="400" text-anchor="middle">pool-node1</text>
+<rect x="310.0" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="322.8333333333333" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="335.6666666666667" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="348.5" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="361.3333333333333" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="374.1666666666667" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<text x="347.0" y="714" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="7.5" fill="#9aa5b5" font-weight="400" text-anchor="middle">1–16 bucket vdevs</text>
+<rect x="402.0" y="660" width="90.0" height="62" rx="8" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="447.0" y="676" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="8.5" fill="#9aa5b5" font-weight="400" text-anchor="middle">pool-node2</text>
+<rect x="410.0" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="422.8333333333333" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="435.6666666666667" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="448.5" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="461.3333333333333" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="474.1666666666667" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<text x="447.0" y="714" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="7.5" fill="#9aa5b5" font-weight="400" text-anchor="middle">1–16 bucket vdevs</text>
+<rect x="520.0" y="660" width="90.0" height="62" rx="8" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="565.0" y="676" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="8.5" fill="#9aa5b5" font-weight="400" text-anchor="middle">pool-node1</text>
+<rect x="528.0" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="540.8333333333334" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="553.6666666666666" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="566.5" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="579.3333333333334" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="592.1666666666666" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<text x="565.0" y="714" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="7.5" fill="#9aa5b5" font-weight="400" text-anchor="middle">1–16 bucket vdevs</text>
+<rect x="620.0" y="660" width="90.0" height="62" rx="8" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="665.0" y="676" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="8.5" fill="#9aa5b5" font-weight="400" text-anchor="middle">pool-node2</text>
+<rect x="628.0" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="640.8333333333334" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="653.6666666666666" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="666.5" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="679.3333333333334" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="692.1666666666666" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<text x="665.0" y="714" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="7.5" fill="#9aa5b5" font-weight="400" text-anchor="middle">1–16 bucket vdevs</text>
+<rect x="738.0" y="660" width="90.0" height="62" rx="8" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="783.0" y="676" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="8.5" fill="#9aa5b5" font-weight="400" text-anchor="middle">pool-node1</text>
+<rect x="746.0" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="758.8333333333334" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="771.6666666666666" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="784.5" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="797.3333333333334" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="810.1666666666666" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<text x="783.0" y="714" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="7.5" fill="#9aa5b5" font-weight="400" text-anchor="middle">1–16 bucket vdevs</text>
+<rect x="838.0" y="660" width="90.0" height="62" rx="8" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="883.0" y="676" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="8.5" fill="#9aa5b5" font-weight="400" text-anchor="middle">pool-node2</text>
+<rect x="846.0" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="858.8333333333334" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="871.6666666666666" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="884.5" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="897.3333333333334" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<rect x="910.1666666666666" y="684" width="9.833333333333334" height="16" rx="3" fill="#f6f7f9" stroke="#e3e7ee" stroke-width="1"/>
+<text x="883.0" y="714" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="7.5" fill="#9aa5b5" font-weight="400" text-anchor="middle">1–16 bucket vdevs</text>
+<rect x="16" y="776" width="968" height="60" rx="10" fill="#f6f7f9" stroke="#e7eaf0" stroke-width="1"/>
+<text x="30" y="796" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#0c8f81" font-weight="700" text-anchor="start">Community Edition</text>
+<text x="148" y="796" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">one MDS + one MayaNAS pair (node 1 = DS-0, node 2 = DS-1) — free images, no subscription</text>
+<text x="30" y="815" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#5b54e6" font-weight="700" text-anchor="start">Deploy</text>
+<text x="148" y="815" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">./deploy-pnfs.sh --cloud aws|azure|gcp -k KEY -n CLUSTER</text>
+<text x="148" y="830" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="10" fill="#606b7d" font-weight="400" text-anchor="start">github.com/zettalane-systems/open-pnfs-cloud</text>
+<text x="970" y="815" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9.5" fill="#606b7d" font-weight="400" text-anchor="end">no call-home · no vendor VPC</text>
+</svg>
